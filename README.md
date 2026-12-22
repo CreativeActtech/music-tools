@@ -1,7 +1,5 @@
 # music-tools
 
-# music-tools
-
 Browser-based music and audio tools by CreativeAct Technologies.
 
 ## Included Tools
