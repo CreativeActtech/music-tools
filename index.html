@@ -49,9 +49,25 @@
       min-height: 100dvh;
     }
 
+    /* Brand logo, pinned to the upper left corner. */
+    .site-logo {
+      position: absolute;
+      top: clamp(14px, 3vw, 26px);
+      left: clamp(14px, 3vw, 30px);
+      width: clamp(52px, 8vw, 76px);
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
     header {
       text-align: center;
       margin-bottom: clamp(28px, 5vw, 44px);
+    }
+
+    @media (max-width: 560px) {
+      .site-logo { width: 48px; }
+      header { padding: 0 52px; }
     }
 
     h1 {
@@ -254,6 +270,7 @@
   </style>
 </head>
 <body>
+  <img class="site-logo" src="./assets/ca_logo.png" alt="CreativeAct Technologies logo" width="192" height="192" decoding="async">
   <header>
     <h1>Music Tools</h1>
     <p>Browser-based audio tools by CreativeAct Technologies</p>
