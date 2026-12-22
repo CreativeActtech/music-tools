@@ -2,7 +2,7 @@
 
 # music-tools
 
-Browser-based music and audio tools by CreativeAct Technologies, hosted via GitHub Pages.
+Browser-based music and audio tools by CreativeAct Technologies.
 
 ## Included Tools
 
