@@ -14,8 +14,3 @@ Browser-based music and audio tools by CreativeAct Technologies.
 - `assets/` — Tool screenshots (`ufo sampler.png`, `ufowave_synth.png`, `visual_stems_3.png`)
 - `tools/` — Additional tool notes and setup files
 - `LICENSE` — MIT License
-
-## Adding a Tool
-
-1. Add the screenshot to `assets/`.
-2. Add a `<section class="tool-card">` block in `index.html` with the title, description, `<img>`, and itch.io `<iframe>`.
