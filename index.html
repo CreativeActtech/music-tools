@@ -147,6 +147,75 @@
 
     .tool-link:hover { border-color: var(--accent); color: var(--text); }
 
+    /* User manuals: one card per tool, linking to the PDF in manuals/. */
+    .manuals {
+      width: 100%;
+      max-width: 1240px;
+      margin-top: clamp(28px, 5vw, 44px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 28px);
+    }
+
+    .manuals h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.3rem, 3vw, 1.5rem);
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    .manuals .manuals-intro {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .manual-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: clamp(14px, 2.5vw, 20px);
+    }
+
+    .manual-link {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 150ms ease;
+    }
+
+    .manual-link:hover { border-color: var(--accent); }
+
+    .manual-link .manual-tool {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .manual-link .manual-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .manual-link .manual-open {
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
     :focus-visible {
       outline: 2px solid var(--accent-2);
       outline-offset: 2px;
@@ -232,6 +301,35 @@
 
     <!-- Add new tools below using the same <section class="tool-card"> wrapper -->
   </main>
+
+  <!-- User manuals: PDFs live in the manuals/ folder next to this file. -->
+  <section class="manuals" aria-labelledby="manuals-heading">
+    <h2 id="manuals-heading">User Manuals</h2>
+    <p class="manuals-intro">Guides for each tool: quick start, every control explained, export steps, and troubleshooting. Open in your browser or save the PDF.</p>
+    <ul class="manual-list">
+      <li>
+        <a class="manual-link" href="manuals/ufo-sampler.pdf" target="_blank" rel="noopener" aria-label="Open the ufo sampler. user manual, PDF, 4 pages">
+          <span class="manual-tool">ufo sampler.</span>
+          <span class="manual-desc">Chop renders, shape the sound, draw automation, record takes, export a session ZIP.</span>
+          <span class="manual-open">Open manual (PDF, 4 pages) &rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a class="manual-link" href="manuals/fm1-emulator-ufowave.pdf" target="_blank" rel="noopener" aria-label="Open the FM-1 Emulator ufo.wave v0.3.0 user manual, PDF, 6 pages">
+          <span class="manual-tool">FM-1 Emulator | ufo.wave v0.3.0</span>
+          <span class="manual-desc">Emulator controls, keyboard map, the FM matrix, spectral controls, and all 18 presets.</span>
+          <span class="manual-open">Open manual (PDF, 6 pages) &rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a class="manual-link" href="manuals/visual-stems.pdf" target="_blank" rel="noopener" aria-label="Open the visual stems. user manual, PDF, 5 pages">
+          <span class="manual-tool">visual stems.</span>
+          <span class="manual-desc">Patterns in your track key, arrangement, kits, channel balance, and stem export.</span>
+          <span class="manual-open">Open manual (PDF, 5 pages) &rarr;</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <footer>
     <div class="view-counter" id="view-counter" aria-label="Page views">
