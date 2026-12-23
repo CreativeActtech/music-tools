@@ -1,0 +1,141 @@
+{
+  "site": "CreativeAct Technologies music tools",
+  "version": 1,
+  "tools": [
+    {
+      "slug": "sub-sculpt-2",
+      "title": "sub sculpt 2.",
+      "goal": "Sculpt a sub bass",
+      "description": "250 genre presets, harmonic sculpting, effects, loop recording, WAV export.",
+      "status": "Live on itch.io",
+      "playable": true,
+      "path": "tools/sub-sculpt-2/index.html",
+      "card": "assets/sub-sculpt-2.png",
+      "manual": null,
+      "itch": "https://creativeact.itch.io/sub-sculpt-2",
+      "embed": {
+        "width": 1280,
+        "height": 820,
+        "fullscreen": true,
+        "scrollbars": false,
+        "mobileFriendly": false,
+        "itchEmbedUpload": "https://itch.io/embed-upload/21830039?color=000000"
+      },
+      "build": {
+        "sha256": "92e3757449fb180caad4c8f7ce4a13bdb2715c1f3569e514623550230a14ee6a",
+        "bytes": 136810,
+        "pinned": false,
+        "version": null
+      },
+      "playRoute": "#play/sub-sculpt-2"
+    },
+    {
+      "slug": "ufo-sampler",
+      "title": "ufo sampler.",
+      "goal": "Chop and automate a loop",
+      "description": "16 or 32 slices, 64-point automation lanes, session ZIP export.",
+      "status": "In development",
+      "playable": true,
+      "path": "tools/ufo-sampler/index.html",
+      "card": "assets/ufo sampler.png",
+      "manual": "manuals/ufo-sampler.pdf",
+      "itch": "https://creativeact.itch.io/ufo-sampler",
+      "embed": {
+        "width": 1280,
+        "height": 820,
+        "fullscreen": true,
+        "scrollbars": false,
+        "mobileFriendly": false,
+        "itchEmbedUpload": "https://itch.io/embed-upload/21786881?color=383131"
+      },
+      "build": {
+        "sha256": "46ada7a49855815fa8f9a17f9610641c1f39db6034e14ada6a02af22fb1fb124",
+        "bytes": null,
+        "pinned": false,
+        "version": null
+      },
+      "playRoute": "#play/ufo-sampler"
+    },
+    {
+      "slug": "fm1-emulator",
+      "title": "FM-1 Emulator",
+      "goal": "Design FM sounds",
+      "description": "ufo.wave firmware in the browser, 47 parameters, 18 presets.",
+      "status": "Preview v0.3.0",
+      "playable": true,
+      "path": "tools/fm1-emulator/index.html",
+      "card": "assets/ufowave_synth.png",
+      "manual": null,
+      "itch": "https://creativeact.itch.io/fm1-emu-ufowave",
+      "embed": {
+        "width": 1110,
+        "height": 920,
+        "fullscreen": true,
+        "scrollbars": false,
+        "mobileFriendly": false,
+        "itchEmbedUpload": "https://itch.io/embed-upload/21714437?color=131010"
+      },
+      "build": {
+        "sha256": null,
+        "bytes": null,
+        "pinned": false,
+        "version": "0.3.0"
+      },
+      "playRoute": "#play/fm1-emulator"
+    },
+    {
+      "slug": "visual-stems",
+      "title": "visual stems.",
+      "goal": "Generate drums, export stems",
+      "description": "250 presets, 14 kits, arrangement, 24-bit WAV stem export.",
+      "status": "Live on itch.io",
+      "playable": true,
+      "path": "tools/visual-stems/index.html",
+      "card": null,
+      "manual": null,
+      "itch": "https://creativeact.itch.io/visual-stems",
+      "embed": {
+        "width": 1280,
+        "height": 820,
+        "fullscreen": true,
+        "scrollbars": false,
+        "mobileFriendly": false,
+        "itchEmbedUpload": "https://itch.io/embed-upload/21738770?color=100d0d"
+      },
+      "build": {
+        "sha256": "02efc56d",
+        "bytes": null,
+        "pinned": false,
+        "version": null
+      },
+      "playRoute": "#play/visual-stems"
+    },
+    {
+      "slug": "creativeact-studio",
+      "title": "creativeact studio.",
+      "goal": "Produce in one workspace",
+      "description": "Sampler, drums, channel mixer, live input, and recorder in one file.",
+      "status": "Live on itch.io",
+      "playable": true,
+      "path": "tools/creativeact-studio/index.html",
+      "card": "assets/creativeact-studio.png",
+      "manual": "manuals/creativeact-studio.pdf",
+      "itch": "https://creativeact.itch.io/creativeact-studio",
+      "embed": {
+        "width": 1280,
+        "height": 820,
+        "fullscreen": true,
+        "scrollbars": false,
+        "mobileFriendly": false,
+        "itchEmbedUpload": "https://itch.io/embed-upload/21786996?color=1a1717"
+      },
+      "build": {
+        "sha256": "dd9944ee",
+        "bytes": null,
+        "pinned": true,
+        "version": null
+      },
+      "playRoute": "#play/creativeact-studio"
+    }
+  ]
+}
