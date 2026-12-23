@@ -1,0 +1,57 @@
+name: Deploy music tools to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify playable tool builds match tools.json
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys
+          manifest = json.load(open('tools.json'))
+          failed = False
+          for tool in manifest['tools']:
+              if not tool.get('playable'):
+                  continue
+              path = tool['path']
+              if not os.path.isfile(path):
+                  print('MISSING', path); failed = True; continue
+              digest = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+              expected = tool['build']['sha256']
+              ok = expected and digest.startswith(expected)
+              print(('OK  ' if ok else 'FAIL'), tool['slug'], digest[:8])
+              failed = failed or not ok
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
