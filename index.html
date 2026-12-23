@@ -3,481 +3,1061 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Music Tools — CreativeAct Technologies</title>
-  <meta name="description" content="Browser-based music tools by CreativeAct Technologies: the ufo sampler, the FM-1 Emulator running ufo.wave firmware, and visual stems. Play them directly in your browser.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0d0d10">
 
-  <!-- Social sharing (Open Graph / Twitter). og:image omitted: needs an absolute
-       production URL — add e.g. https://<user>.github.io/assets/og.png once available. -->
+  <title>Music Tools | CreativeAct Technologies</title>
+
+  <meta name="description" content="Explore browser-based music production tools by CreativeAct Technologies.">
+  <meta name="theme-color" content="#0d0d10">
+  <meta name="color-scheme" content="dark">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Music Tools — CreativeAct Technologies">
-  <meta property="og:description" content="Browser-based music tools: ufo sampler, FM-1 Emulator | ufo.wave, and visual stems. Play them directly in your browser.">
+  <meta property="og:title" content="Music Tools | CreativeAct Technologies">
+  <meta property="og:description" content="Browser-based samplers, synthesizers, and visual stem production tools.">
+  <meta property="og:url" content="https://creativeacttech.github.io/music-tools/">
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d10'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23db5bfa'/%3E%3Cpath d='M6 22c4 4 16 4 20 0l-3 6H9z' fill='%232ce8f4'/%3E%3C/svg%3E">
 
   <style>
     :root {
+      color-scheme: dark;
+
       --bg: #0d0d10;
-      --surface: #131318;
-      --surface-2: #17171d;
-      --border: #252530;
-      --border-strong: #343440;
+      --surface: #15151c;
+      --surface-raised: #1c1c26;
+      --border: #30303e;
       --text: #f0f0f5;
-      --text-muted: #b4b4c0;
-      --text-faint: #8f8f9e; /* >= 4.5:1 on --surface-2 */
-      --accent: #db5bfa;
-      --accent-2: #2ce8f4;
-      --radius: 10px;
+      --muted: #b4b4c0;
+      --faint: #9292a3;
+
+      --cyan: #2ce8f4;
+      --magenta: #db5bfa;
+      --purple: #a879ff;
+
+      --radius: 16px;
+      --max-width: 1280px;
+      --transition: 180ms ease;
     }
 
-    * { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html { color-scheme: dark; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
       margin: 0;
-      padding: clamp(28px, 6vw, 56px) clamp(16px, 4vw, 32px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       min-height: 100vh;
-      min-height: 100dvh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(
+          ellipse at 15% 0%,
+          rgba(219, 91, 250, 0.09),
+          transparent 35%
+        ),
+        radial-gradient(
+          ellipse at 90% 12%,
+          rgba(44, 232, 244, 0.07),
+          transparent 30%
+        ),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Brand logo, pinned to the upper left corner. */
-    .site-logo {
-      position: absolute;
-      top: clamp(14px, 3vw, 26px);
-      left: clamp(14px, 3vw, 30px);
-      width: clamp(52px, 8vw, 76px);
-      height: auto;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 12px 20px;
+      background: var(--cyan);
+      color: var(--bg);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 13, 16, 0.92);
+    }
+
+    .nav {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
+    }
+
+    .brand span {
       display: block;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: clamp(28px, 5vw, 44px);
+    .brand small {
+      color: var(--faint);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    @media (max-width: 560px) {
-      .site-logo { width: 48px; }
-      header { padding: 0 52px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.75rem, 5vw, 2.25rem);
-      letter-spacing: -0.02em;
+    .nav-links a {
+      padding: 9px 16px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background var(--transition),
+        color var(--transition);
     }
 
-    header p {
+    .nav-links a:hover {
+      background: var(--surface-raised);
+      color: var(--cyan);
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(56px, 8vw, 110px) 0;
+      border-bottom: 1px solid var(--border);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(
+          rgba(168, 121, 255, 0.06) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(168, 121, 255, 0.06) 1px,
+          transparent 1px
+        );
+      background-size: 48px 48px;
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black
+      );
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
       margin: 0;
-      color: var(--text-muted);
-      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
     }
 
-    .grid {
+    .hero h1 {
+      margin: 12px 0;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1;
+      letter-spacing: -0.065em;
+      font-weight: 850;
+    }
+
+    .hero h1 span {
+      color: var(--magenta);
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+
+    /* Section headings */
+
+    .section {
+      padding-block: clamp(32px, 5vw, 64px);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-label {
+      color: var(--faint);
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Tool cards */
+
+    .tool-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: clamp(20px, 3vw, 32px);
-      width: 100%;
-      max-width: 1240px;
-      align-items: start;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .tool-card {
-      width: 100%;
+      --card-accent: var(--cyan);
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: clamp(16px, 2.5vw, 22px);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: center;
+      transition:
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
     }
 
-    .tool-card h2 {
-      margin: 0;
-      font-size: clamp(1.2rem, 3vw, 1.35rem);
-      letter-spacing: -0.01em;
+    .tool-card[data-theme="magenta"] {
+      --card-accent: var(--magenta);
     }
 
-    .tool-card .description {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .tool-card[data-theme="purple"] {
+      --card-accent: var(--purple);
     }
 
-    /* Screenshot frame: 16:9 box reserved up front so images never shift layout.
-       object-position: top keeps UI toolbars visible instead of cropping them. */
-    .screenshot {
-      width: 100%;
+    .tool-card::before {
+      content: "";
+      height: 3px;
+      background: var(--card-accent);
+      box-shadow: 0 0 18px var(--card-accent);
+    }
+
+    .tool-card:hover {
+      border-color: var(--card-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .preview {
+      position: relative;
       aspect-ratio: 16 / 9;
-      background: var(--surface-2);
-      border: 1px dashed var(--border-strong);
-      border-radius: 6px;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--surface-raised);
+      border-bottom: 1px solid var(--border);
     }
 
-    .screenshot img {
+    .preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top;
-      display: block;
     }
 
-    /* Fluid itch.io widget: same aspect as the official 552x167 embed. */
+    .status {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border: 1px solid var(--card-accent);
+      border-radius: 999px;
+      background: rgba(13, 13, 16, 0.92);
+      color: var(--card-accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 16px;
+      padding: 22px;
+    }
+
+    .card-content h3 {
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+
+    .version {
+      display: block;
+      margin-top: 5px;
+      color: var(--card-accent);
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .specs {
+      padding: 14px;
+      border-left: 2px solid var(--card-accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface-raised);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .specs strong {
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 550;
+    }
+
     .itch-embed {
       width: 100%;
       aspect-ratio: 552 / 167;
       border: 0;
-      border-radius: 4px;
-      background: var(--surface-2);
+      border-radius: 8px;
+      background: var(--surface-raised);
     }
 
-    .tool-link {
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .button {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-top: auto;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      color: var(--accent-2);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color 150ms ease, color 150ms ease;
-    }
-
-    .tool-link:hover { border-color: var(--accent); color: var(--text); }
-
-    /* Portfolio metadata per tool: status badges, proof line, tech tags,
-       and a Try / Manual action row. */
-    .badge-row, .tag-row {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-    }
-
-    .badge, .tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-    }
-
-    .badge-status {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .proof {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .proof strong { color: var(--text); }
-
-    .action-row {
-      margin-top: auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .action-row .tool-link { margin-top: 0; }
-
-    .tool-link.primary {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
-      color: #04262b;
-    }
-
-    .tool-link.primary:hover {
-      border-color: var(--accent);
-      color: #04262b;
-    }
-
-    /* User manuals: one card per tool, linking to the PDF in manuals/. */
-    .manuals {
-      width: 100%;
-      max-width: 1240px;
-      margin-top: clamp(28px, 5vw, 44px);
-      background: var(--surface);
+      min-height: 44px;
+      padding: 10px 18px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(20px, 3vw, 28px);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition);
     }
 
-    .manuals h2 {
-      margin: 0 0 6px;
-      font-size: clamp(1.3rem, 3vw, 1.5rem);
-      letter-spacing: -0.01em;
-      text-align: center;
+    .button-primary {
+      flex: 1;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #08252a;
     }
 
-    .manuals .manuals-intro {
-      margin: 0 0 20px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      text-align: center;
+    .button-primary:hover {
+      background: #8af5fc;
+      border-color: #8af5fc;
     }
 
-    .manual-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    .button-secondary {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--magenta);
+      color: var(--magenta);
+    }
+
+    /* Documentation */
+
+    .manuals-section {
+      border-top: 1px solid var(--border);
+      background: rgba(21, 21, 28, 0.5);
+    }
+
+    .manual-intro {
+      margin-bottom: 24px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .manual-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: clamp(14px, 2.5vw, 20px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
     }
 
     .manual-link {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
       height: 100%;
-      background: var(--surface-2);
+      padding: 22px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      color: var(--text);
-      text-decoration: none;
-      transition: border-color 150ms ease;
+      background: var(--surface);
+      transition: border-color var(--transition);
     }
 
-    .manual-link:hover { border-color: var(--accent); }
-
-    .manual-link .manual-tool {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    .manual-link:hover {
+      border-color: var(--magenta);
     }
 
-    .manual-link .manual-desc {
-      color: var(--text-muted);
+    .manual-link h3 {
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .manual-link p {
+      color: var(--muted);
       font-size: 0.9rem;
     }
 
-    .manual-link .manual-open {
+    .manual-meta {
       margin-top: auto;
       padding-top: 8px;
-      color: var(--accent-2);
-      font-size: 0.9rem;
-      font-weight: 600;
+      color: var(--cyan);
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
     }
 
-    :focus-visible {
-      outline: 2px solid var(--accent-2);
-      outline-offset: 2px;
-      border-radius: 4px;
+    /* Footer */
+
+    .site-footer {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
     }
 
-    footer {
-      margin-top: clamp(32px, 6vw, 56px);
-      color: var(--text-faint);
-      font-size: 0.85rem;
-      text-align: center;
+    .footer-content {
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
+      color: var(--faint);
+      font-size: 0.85rem;
     }
-
-    footer p { margin: 0; }
 
     .view-counter {
       display: flex;
-      min-height: 20px; /* reserves footer space while the badge loads */
+      align-items: center;
+      min-height: 20px;
     }
 
     .view-counter img {
       height: 20px;
       width: auto;
-      max-width: 100%;
     }
 
-    .view-counter .fallback {
-      margin: 0;
-      font-size: 0.75rem;
-      opacity: 0.7;
+    /* Responsive */
+
+    @media (max-width: 1050px) {
+      .tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .manual-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .nav {
+        min-height: 68px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-block: 12px;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .nav-links {
+        gap: 4px;
+      }
+
+      .nav-links a {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding-block: 48px;
+      }
+
+      .tool-grid,
+      .manual-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-content {
+        padding: 18px;
+      }
+
+      .tool-card:hover {
+        transform: none;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <img class="site-logo" src="./assets/ca_logo.png" alt="CreativeAct Technologies logo" width="192" height="192" decoding="async">
-  <header>
-    <h1>Music Tools</h1>
-    <p>Browser-based audio tools by CreativeAct Technologies</p>
+
+  <a class="skip-link" href="#tools">Skip to tools</a>
+
+  <header class="site-header">
+    <div class="container nav">
+
+      <a class="brand" href="#home" aria-label="CreativeAct Technologies home">
+        <img
+          src="./assets/ca_logo.png"
+          alt=""
+          width="48"
+          height="48"
+        >
+        <span>
+          CreativeAct
+          <small>Technologies</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#tools">Tools</a>
+        <a href="#manuals">Manuals</a>
+      </nav>
+
+    </div>
   </header>
 
-  <main class="grid">
-    <!-- ufo sampler. -->
-    <section class="tool-card">
-      <h2>ufo sampler.</h2>
-      <ul class="badge-row" aria-label="ufo sampler. status">
-        <li class="badge badge-status">In development</li>
-        <li class="badge">HTML5</li>
-        <li class="badge">No install</li>
-      </ul>
-      <p class="description">Cyberpunk styled audio sampler that runs in your browser.</p>
-      <p class="proof"><strong>16 or 32 slices</strong> per loop, <strong>64-point automation</strong> lanes, session ZIP export with every take.</p>
-      <div class="screenshot">
-        <img src="./assets/ufo%20sampler.png" alt="ufo sampler interface screenshot" width="640" height="360" loading="lazy" decoding="async">
-      </div>
-      <iframe class="itch-embed" title="ufo sampler. itch.io widget" src="https://itch.io/embed/5695539?bg_color=0cd8e8&amp;link_color=db5bfa" loading="lazy">
-        <a href="https://jewelzufo.itch.io/ufo-sampler">ufo sampler. by Jewelzufo</a>
-      </iframe>
-      <ul class="tag-row" aria-label="ufo sampler. technology">
-        <li class="tag">Web Audio</li>
-        <li class="tag">Sampler</li>
-        <li class="tag">Automation</li>
-        <li class="tag">WAV export</li>
-      </ul>
-      <div class="action-row">
-        <a class="tool-link primary" href="https://jewelzufo.itch.io/ufo-sampler" target="_blank" rel="noopener">Try in browser</a>
-        <a class="tool-link" href="manuals/ufo-sampler.pdf" target="_blank" rel="noopener">Manual</a>
+  <main id="home">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+
+        <div class="eyebrow">CreativeAct Audio Lab</div>
+
+        <h1 id="hero-title">Music <span>Tools.</span></h1>
+
+        <p>
+          Browser-based music production tools.
+          Sample, synthesize, automate, and arrange
+          directly in your browser.
+        </p>
+
       </div>
     </section>
 
-    <!-- FM-1 Emulator | ufo.wave v0.3.0 -->
-    <section class="tool-card">
-      <h2>FM-1 Emulator | ufo.wave v0.3.0</h2>
-      <ul class="badge-row" aria-label="FM-1 Emulator status">
-        <li class="badge badge-status">Preview v0.3.0</li>
-        <li class="badge">In development</li>
-        <li class="badge">HTML5</li>
-      </ul>
-      <p class="description">A browser-based FM-1 emulator loaded with CreativeAct Technologies ufowave v0.3.0 firmware.</p>
-      <p class="proof"><strong>18 presets</strong>, <strong>47 parameters</strong>, <strong>13 edit pages</strong> in signal-flow order. Emulator-proven, not yet verified on hardware.</p>
-      <div class="screenshot">
-        <img src="./assets/ufowave_synth.png" alt="FM-1 Emulator running ufo.wave firmware" width="640" height="360" loading="lazy" decoding="async">
+    <section class="section container" id="tools"
+      aria-labelledby="tools-heading">
+
+      <div class="section-heading">
+        <h2 id="tools-heading">Tool Collection</h2>
+        <span class="section-label">03 Tools</span>
       </div>
-      <iframe class="itch-embed" title="FM-1 Emulator ufo.wave itch.io widget" src="https://itch.io/embed/5695087?border_width=2&amp;bg_color=c758f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4" loading="lazy">
-        <a href="https://jewelzufo.itch.io/fm1-emu-ufowave">FM-1 Emulator | ufo.wave v0.3.0 by Jewelzufo</a>
-      </iframe>
-      <ul class="tag-row" aria-label="FM-1 Emulator technology">
-        <li class="tag">FM synthesis</li>
-        <li class="tag">Spectral</li>
-        <li class="tag">Web MIDI</li>
-        <li class="tag">Emulator</li>
-      </ul>
-      <div class="action-row">
-        <a class="tool-link primary" href="https://jewelzufo.itch.io/fm1-emu-ufowave" target="_blank" rel="noopener">Try in browser</a>
-        <a class="tool-link" href="manuals/fm1-emulator-ufowave.pdf" target="_blank" rel="noopener">Manual</a>
+
+      <div class="tool-grid">
+
+        <!-- UFO SAMPLER -->
+
+        <article class="tool-card" data-theme="cyan">
+
+          <div class="preview">
+            <img
+              src="./assets/ufo%20sampler.png"
+              alt="ufo sampler interface"
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="status">In development</span>
+          </div>
+
+          <div class="card-content">
+
+            <h3>ufo sampler.</h3>
+
+            <p class="description">
+              Cyberpunk-styled audio sampler that runs
+              directly in your browser.
+            </p>
+
+            <div class="specs">
+              <strong>16 or 32 slices</strong> per loop,
+              <strong>64-point automation</strong> lanes,
+              and session ZIP export with every take.
+            </div>
+
+            <ul class="tags" aria-label="Sampler features">
+              <li>HTML5</li>
+              <li>Web Audio</li>
+              <li>Sampler</li>
+              <li>Automation</li>
+              <li>WAV export</li>
+              <li>No install</li>
+            </ul>
+
+            <iframe
+              class="itch-embed"
+              title="ufo sampler itch.io widget"
+              src="https://itch.io/embed/5695539?bg_color=0cd8e8&amp;link_color=db5bfa"
+              loading="lazy"
+            ></iframe>
+
+            <div class="actions">
+
+              <a
+                class="button button-primary"
+                href="https://jewelzufo.itch.io/ufo-sampler"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Launch tool
+              </a>
+
+              <a
+                class="button button-secondary"
+                href="manuals/ufo-sampler.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Manual
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
+        <!-- FM-1 EMULATOR -->
+
+        <article class="tool-card" data-theme="magenta">
+
+          <div class="preview">
+            <img
+              src="./assets/ufowave_synth.png"
+              alt="FM-1 Emulator running ufo.wave firmware"
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="status">Preview v0.3.0</span>
+          </div>
+
+          <div class="card-content">
+
+            <h3>
+              FM-1 Emulator
+              <span class="version">ufo.wave v0.3.0</span>
+            </h3>
+
+            <p class="description">
+              Browser-based FM-1 emulator loaded with
+              CreativeAct Technologies ufo.wave firmware.
+            </p>
+
+            <div class="specs">
+              <strong>18 presets</strong>,
+              <strong>47 parameters</strong>,
+              <strong>13 edit pages</strong> in signal-flow order.
+              Emulator-proven, pending hardware verification.
+            </div>
+
+            <ul class="tags" aria-label="Emulator features">
+              <li>HTML5</li>
+              <li>FM synthesis</li>
+              <li>Spectral</li>
+              <li>Web MIDI</li>
+              <li>Emulator</li>
+            </ul>
+
+            <iframe
+              class="itch-embed"
+              title="FM-1 Emulator ufo.wave itch.io widget"
+              src="https://itch.io/embed/5695087?border_width=2&amp;bg_color=c758f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4"
+              loading="lazy"
+            ></iframe>
+
+            <div class="actions">
+
+              <a
+                class="button button-primary"
+                href="https://jewelzufo.itch.io/fm1-emu-ufowave"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Launch tool
+              </a>
+
+              <a
+                class="button button-secondary"
+                href="manuals/fm1-emulator-ufowave.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Manual
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
+        <!-- VISUAL STEMS -->
+
+        <article class="tool-card" data-theme="purple">
+
+          <div class="preview">
+            <img
+              src="./assets/visual_stems_3.png"
+              alt="visual stems production interface"
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="status">Live on itch.io</span>
+          </div>
+
+          <div class="card-content">
+
+            <h3>visual stems.</h3>
+
+            <p class="description">
+              Browser-based visual stem production
+              and arrangement tool.
+            </p>
+
+            <div class="specs">
+              <strong>250 presets</strong>,
+              <strong>14 kits</strong>,
+              <strong>8 voices</strong> tuned to your track key,
+              with 24-bit WAV stem export.
+            </div>
+
+            <ul class="tags" aria-label="Visual stems features">
+              <li>HTML5</li>
+              <li>Generative drums</li>
+              <li>Arrangement</li>
+              <li>Stem export</li>
+              <li>Sample Lab</li>
+              <li>No install</li>
+            </ul>
+
+            <iframe
+              class="itch-embed"
+              title="visual stems itch.io widget"
+              src="https://itch.io/embed/5701377?border_width=2&amp;bg_color=c9a8f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4"
+              loading="lazy"
+            ></iframe>
+
+            <div class="actions">
+
+              <a
+                class="button button-primary"
+                href="https://creativeact.itch.io/visual-stems"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Launch tool
+              </a>
+
+              <a
+                class="button button-secondary"
+                href="manuals/visual-stems.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Manual
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- visual stems. -->
-    <section class="tool-card">
-      <h2>visual stems.</h2>
-      <ul class="badge-row" aria-label="visual stems. status">
-        <li class="badge badge-status">Live on itch.io</li>
-        <li class="badge">HTML5</li>
-        <li class="badge">No install</li>
-      </ul>
-      <p class="description">Browser-based visual stems tool by CreativeAct Technologies.</p>
-      <p class="proof"><strong>250 presets</strong>, <strong>14 kits</strong>, <strong>8 voices</strong> tuned to your track key, 24-bit WAV stem export.</p>
-      <div class="screenshot">
-        <img src="./assets/visual_stems_3.png" alt="visual stems tool screenshot" width="640" height="360" loading="lazy" decoding="async">
-      </div>
-      <iframe class="itch-embed" title="visual stems. itch.io widget" src="https://itch.io/embed/5701377?border_width=2&amp;bg_color=c9a8f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4" loading="lazy">
-        <a href="https://creativeact.itch.io/visual-stems">visual stems. by CreativeAct Technologies</a>
-      </iframe>
-      <ul class="tag-row" aria-label="visual stems. technology">
-        <li class="tag">Generative drums</li>
-        <li class="tag">Arrangement</li>
-        <li class="tag">Stem export</li>
-        <li class="tag">Sample Lab</li>
-      </ul>
-      <div class="action-row">
-        <a class="tool-link primary" href="https://creativeact.itch.io/visual-stems" target="_blank" rel="noopener">Try in browser</a>
-        <a class="tool-link" href="manuals/visual-stems.pdf" target="_blank" rel="noopener">Manual</a>
+    <!-- USER MANUALS -->
+
+    <section
+      class="section manuals-section"
+      id="manuals"
+      aria-labelledby="manuals-heading"
+    >
+      <div class="container">
+
+        <div class="section-heading">
+          <h2 id="manuals-heading">User Manuals</h2>
+          <span class="section-label">Documentation</span>
+        </div>
+
+        <p class="manual-intro">
+          Quick-start guides, control references,
+          export instructions, and troubleshooting
+          for each production tool.
+        </p>
+
+        <ul class="manual-grid">
+
+          <li>
+            <a
+              class="manual-link"
+              href="manuals/ufo-sampler.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>ufo sampler.</h3>
+
+              <p>
+                Chop renders, shape sounds, draw automation,
+                record takes, and export session ZIP files.
+              </p>
+
+              <span class="manual-meta">
+                Open PDF · 4 pages →
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="manual-link"
+              href="manuals/fm1-emulator-ufowave.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>FM-1 Emulator | ufo.wave</h3>
+
+              <p>
+                Emulator controls, keyboard map,
+                FM matrix, spectral controls,
+                and all 18 presets.
+              </p>
+
+              <span class="manual-meta">
+                Open PDF · 6 pages →
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="manual-link"
+              href="manuals/visual-stems.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>visual stems.</h3>
+
+              <p>
+                Track-key patterns, arrangement,
+                kits, channel balance, and stem export.
+              </p>
+
+              <span class="manual-meta">
+                Open PDF · 5 pages →
+              </span>
+            </a>
+          </li>
+
+        </ul>
       </div>
     </section>
 
-    <!-- Add new tools below using the same <section class="tool-card"> wrapper -->
   </main>
 
-  <!-- User manuals: PDFs live in the manuals/ folder next to this file. -->
-  <section class="manuals" aria-labelledby="manuals-heading">
-    <h2 id="manuals-heading">User Manuals</h2>
-    <p class="manuals-intro">Guides for each tool: quick start, every control explained, export steps, and troubleshooting. Open in your browser or save the PDF.</p>
-    <ul class="manual-list">
-      <li>
-        <a class="manual-link" href="manuals/ufo-sampler.pdf" target="_blank" rel="noopener" aria-label="Open the ufo sampler. user manual, PDF, 4 pages">
-          <span class="manual-tool">ufo sampler.</span>
-          <span class="manual-desc">Chop renders, shape the sound, draw automation, record takes, export a session ZIP.</span>
-          <span class="manual-open">Open manual (PDF, 4 pages) &rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a class="manual-link" href="manuals/fm1-emulator-ufowave.pdf" target="_blank" rel="noopener" aria-label="Open the FM-1 Emulator ufo.wave v0.3.0 user manual, PDF, 6 pages">
-          <span class="manual-tool">FM-1 Emulator | ufo.wave v0.3.0</span>
-          <span class="manual-desc">Emulator controls, keyboard map, the FM matrix, spectral controls, and all 18 presets.</span>
-          <span class="manual-open">Open manual (PDF, 6 pages) &rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a class="manual-link" href="manuals/visual-stems.pdf" target="_blank" rel="noopener" aria-label="Open the visual stems. user manual, PDF, 5 pages">
-          <span class="manual-tool">visual stems.</span>
-          <span class="manual-desc">Patterns in your track key, arrangement, kits, channel balance, and stem export.</span>
-          <span class="manual-open">Open manual (PDF, 5 pages) &rarr;</span>
-        </a>
-      </li>
-    </ul>
-  </section>
+  <footer class="site-footer">
 
-  <footer>
-    <div class="view-counter" id="view-counter" aria-label="Page views">
-      <noscript><p class="fallback">Page view counter requires JavaScript.</p></noscript>
+    <div class="container footer-content">
+
+      <p>© 2026 CreativeAct Technologies</p>
+
+      <div
+        class="view-counter"
+        id="view-counter"
+        aria-label="Page views"
+      ></div>
+
     </div>
-    <p>© 2026 CreativeAct Technologies</p>
+
   </footer>
 
   <script>
-    // View counter: hits.seeyoufarm renders a server-side badge SVG.
-    // The badge is keyed to the deployed URL, so it works unchanged on any
-    // GitHub Pages domain or custom domain without editing this file.
-    (function () {
-      var box = document.getElementById('view-counter');
-      var url = encodeURIComponent(location.href.split('#')[0]);
-      var img = new Image();
-      img.src = 'https://hits.seeyoufarm.com/api/hit.svg?url=' + url;
-      img.alt = 'Page view counter badge';
-      img.decoding = 'async';
-      img.onload = function () { box.appendChild(img); };
-      img.onerror = function () {
-        // Service unreachable: show nothing rather than a broken image.
-        var note = document.createElement('p');
-        note.className = 'fallback';
-        note.textContent = 'View counter unavailable.';
-        box.appendChild(note);
-        setTimeout(function () { note.remove(); }, 5000);
+    (() => {
+      "use strict";
+
+      const counter = document.getElementById("view-counter");
+
+      if (!counter) return;
+
+      const pageUrl = encodeURIComponent(
+        location.origin + location.pathname
+      );
+
+      const badge = new Image();
+
+      badge.alt = "Page view counter";
+      badge.decoding = "async";
+
+      badge.onload = () => {
+        counter.appendChild(badge);
       };
+
+      badge.onerror = () => {
+        counter.hidden = true;
+      };
+
+      badge.src =
+        "https://hits.seeyoufarm.com/api/hit.svg?url=" + pageUrl;
     })();
   </script>
+
 </body>
 </html>
