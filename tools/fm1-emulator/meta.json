@@ -1,0 +1,37 @@
+{
+  "slug": "fm1-emulator",
+  "title": "FM-1 Emulator",
+  "brand": "CreativeAct Technologies",
+  "description": "ufo.wave firmware in the browser: 47 parameters, 18 presets, 13 edit pages.",
+  "status": "Preview v0.3.0",
+  "itch": "https://creativeact.itch.io/fm1-emu-ufowave",
+  "embed": {
+    "width": 1110,
+    "height": 920,
+    "fullscreen": true,
+    "scrollbars": false,
+    "mobileFriendly": false,
+    "allow": "fullscreen; autoplay"
+  },
+  "build": {
+    "file": "index.html",
+    "sha256": "bac9f75695a661ed61af476bebad81509e2a8e893b86ced870562826c8eaf02f",
+    "bytes": 6045968,
+    "pinned": false,
+    "version": "0.3.0",
+    "sameFileAsItchUpload": true
+  },
+  "features": [
+    "ufo.wave 0.3.0 firmware emulator",
+    "47 parameters, 18 presets, 13 edit pages",
+    "Emulator proven, not yet verified on hardware"
+  ],
+  "kpi": {
+    "launchDate": null,
+    "track": [
+      "views",
+      "plays started",
+      "downloads"
+    ]
+  }
+}

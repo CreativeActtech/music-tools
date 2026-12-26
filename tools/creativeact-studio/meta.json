@@ -1,0 +1,38 @@
+{
+  "slug": "creativeact-studio",
+  "title": "creativeact studio.",
+  "brand": "CreativeAct Technologies",
+  "description": "Sampler, drums, channel mixer, live input, and recorder in one standalone file.",
+  "status": "Live on itch.io",
+  "itch": "https://creativeact.itch.io/creativeact-studio",
+  "embed": {
+    "width": 1280,
+    "height": 820,
+    "fullscreen": true,
+    "scrollbars": false,
+    "mobileFriendly": false,
+    "allow": "fullscreen; autoplay"
+  },
+  "build": {
+    "file": "index.html",
+    "sha256": "daac030fa1127a7b23af55004c70efa70b6b9af2e9213aacfe9f5fc46961aede",
+    "bytes": 392142,
+    "pinned": true,
+    "version": null,
+    "sameFileAsItchUpload": false
+  },
+  "features": [
+    "Six tabs, 43 genres, 300 drum patterns, 18 FM presets",
+    "Sampler, drum generator, mixer, live input, recorder",
+    "MIDI export, snare body, hat choke",
+    "Settings and audio stay on this device"
+  ],
+  "kpi": {
+    "launchDate": null,
+    "track": [
+      "views",
+      "plays started",
+      "downloads"
+    ]
+  }
+}

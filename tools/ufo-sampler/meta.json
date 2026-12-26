@@ -1,0 +1,38 @@
+{
+  "slug": "ufo-sampler",
+  "title": "ufo sampler.",
+  "brand": "CreativeAct Technologies",
+  "description": "Browser sampler and chopper: load audio, slice it, automate pitch, filters and drive, record takes, export WAV and session ZIP.",
+  "status": "In development",
+  "itch": "https://creativeact.itch.io/ufo-sampler",
+  "embed": {
+    "width": 1280,
+    "height": 820,
+    "fullscreen": true,
+    "scrollbars": false,
+    "mobileFriendly": false,
+    "allow": "fullscreen; autoplay"
+  },
+  "build": {
+    "file": "index.html",
+    "sha256": "46ada7a49855815fa8f9a17f9610641c1f39db6034e14ada6a02af22fb1fb124",
+    "bytes": 140158,
+    "pinned": false,
+    "version": null,
+    "sameFileAsItchUpload": true
+  },
+  "features": [
+    "16 or 32 slices",
+    "64-point automation lanes",
+    "Recorder, take bin, session ZIP export",
+    "Audio never leaves the device"
+  ],
+  "kpi": {
+    "launchDate": null,
+    "track": [
+      "views",
+      "plays started",
+      "downloads"
+    ]
+  }
+}

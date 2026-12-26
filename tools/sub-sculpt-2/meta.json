@@ -1,0 +1,38 @@
+{
+  "slug": "sub-sculpt-2",
+  "title": "sub sculpt 2.",
+  "brand": "CreativeAct Technologies",
+  "description": "Browser sub bass sculptor: 250 genre presets across 25 EDM genres, harmonic sculpting, sampler, six-stage effects chain, sequencer, whole-loop recording, WAV, MIDI, and session ZIP export.",
+  "status": "Live on itch.io",
+  "itch": "https://creativeact.itch.io/sub-sculpt-2",
+  "embed": {
+    "width": 1280,
+    "height": 820,
+    "fullscreen": true,
+    "scrollbars": false,
+    "mobileFriendly": false,
+    "allow": "fullscreen; autoplay"
+  },
+  "build": {
+    "file": "index.html",
+    "sha256": "92e3757449fb180caad4c8f7ce4a13bdb2715c1f3569e514623550230a14ee6a",
+    "bytes": 136810,
+    "pinned": false,
+    "version": null,
+    "sameFileAsItchUpload": true
+  },
+  "features": [
+    "250 presets, 25 EDM genres, genre tempo on pick",
+    "Harmonic sculpting with color-shifting waveform",
+    "Sampler with trim, slices, reverse, resample to key",
+    "Effects chain with per-stage level readouts",
+    "16-step degree sequencer and scale keyboard",
+    "Whole-loop recorder, take bin, drag to DAW",
+    "One-shot WAV, pattern WAV, MIDI, session ZIP export",
+    "Settings restore on reload, samples never uploaded"
+  ],
+  "kpi": {
+    "launchDate": null,
+    "track": ["views", "plays started", "downloads", "presets kept per 25 tried by genre", "takes exported per session"]
+  }
+}

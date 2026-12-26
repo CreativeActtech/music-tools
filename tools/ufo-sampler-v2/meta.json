@@ -1,0 +1,39 @@
+{
+  "slug": "ufo-sampler-v2",
+  "title": "ufo sampler v2",
+  "brand": "CreativeAct Technologies",
+  "description": "Sample, sequence drums, mix, record and export in one standalone file.",
+  "status": "In development",
+  "itch": null,
+  "embed": {
+    "width": 1280,
+    "height": 820,
+    "fullscreen": true,
+    "scrollbars": false,
+    "mobileFriendly": false,
+    "allow": "fullscreen; autoplay"
+  },
+  "build": {
+    "file": "index.html",
+    "sha256": "771a7b8df167c39a4a14f00a7befc243c3d7ae5a9c50fc280d0f56ed4b21d0d0",
+    "bytes": 332170,
+    "pinned": false,
+    "version": null,
+    "sameFileAsItchUpload": false
+  },
+  "features": [
+    "Four tabs: Studio, Sampler, Mixer, Export",
+    "43 genres, 300 drum patterns",
+    "Play everything: drums, sampler loop, atmosphere",
+    "Mixer, stems, MIDI and session ZIP export",
+    "Settings and audio stay on this device"
+  ],
+  "kpi": {
+    "launchDate": null,
+    "track": [
+      "views",
+      "plays started",
+      "downloads"
+    ]
+  }
+}

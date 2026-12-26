@@ -162,6 +162,9 @@
     }
 
     .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       padding: 9px 16px;
       border-radius: 8px;
       color: var(--muted);
@@ -287,7 +290,7 @@
 
     .tool-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -335,6 +338,19 @@
       overflow: hidden;
       background: var(--surface-raised);
       border-bottom: 1px solid var(--border);
+    }
+
+    .preview-title {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--card-accent);
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-align: center;
     }
 
     .preview img {
@@ -433,6 +449,63 @@
 
     .itch-embed {
       display: none;
+      width: 100%;
+      aspect-ratio: 552 / 167;
+      border: 0;
+      border-radius: 8px;
+      background: var(--surface-raised);
+    }
+
+    .playable-embed {
+      max-width: 1280px;
+      margin: 0 auto;
+      aspect-ratio: 1280 / 820;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .playable-embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .player-nav button {
+      min-height: 42px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-raised);
+      color: var(--muted);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .player-nav button[aria-pressed="true"] {
+      background: var(--accent, #8b7cff);
+      border-color: transparent;
+      color: #0b0d14;
+    }
+
+    .player-page[hidden] { display: none; }
+
+    .player-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 10px 0 0;
     }
 
     .actions {
@@ -481,6 +554,144 @@
       color: var(--magenta);
     }
 
+    /* Start-here chooser */
+
+    .chooser {
+      padding-block: clamp(28px, 4vw, 44px) 0;
+    }
+
+    .chooser h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .chooser-intro {
+      max-width: 760px;
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    .chooser-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chooser-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+      min-height: 44px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color var(--transition);
+    }
+
+    .chooser-item:hover {
+      border-color: var(--cyan);
+    }
+
+    .chooser-goal {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .chooser-tool {
+      font-size: 1.05rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .chooser-detail {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .chooser-status {
+      margin-top: auto;
+      padding-top: 6px;
+      color: var(--cyan);
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .workflow-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .workflow-note strong {
+      color: var(--text);
+    }
+
+    /* Status legend, facts, audio demos */
+
+    .status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: -8px 0 24px;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .status-legend strong {
+      color: var(--text);
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .facts li::before {
+      content: "\2713  ";
+      color: var(--card-accent);
+      font-weight: 700;
+    }
+
+    .demo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+
+    .demo audio {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    .demo-pending {
+      padding: 10px 14px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--faint);
+      font-size: 0.85rem;
+    }
+
     /* Documentation */
 
     .manuals-section {
@@ -496,7 +707,7 @@
 
     .manual-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
       padding: 0;
       margin: 0;
@@ -568,7 +779,7 @@
     /* Responsive */
 
     @media (max-width: 1050px) {
-      .tool-grid {
+      .chooser-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -608,7 +819,8 @@
       }
 
       .tool-grid,
-      .manual-grid {
+      .manual-grid,
+      .chooser-grid {
         grid-template-columns: 1fr;
       }
 
@@ -662,6 +874,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#start">Start here</a>
         <a href="#tools">Tools</a>
         <a href="#manuals">Manuals</a>
       </nav>
@@ -674,17 +887,79 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
 
-        <div class="eyebrow">CreativeAct Audio Lab</div>
+        <div class="eyebrow">CreativeAct Technologies</div>
 
         <h1 id="hero-title">Music <span>Tools.</span></h1>
 
         <p>
-          Browser-based music production tools.
-          Sample, synthesize, automate, and arrange
-          directly in your browser.
+          CreativeAct Technologies builds standalone browser tools
+          for sampling, FM synthesis, stem generation, and full
+          production. Pick the job below, hear the demo, then
+          launch the tool. No install.
         </p>
 
       </div>
+    </section>
+
+    <section class="section container chooser" id="start"
+      aria-labelledby="start-heading">
+
+      <h2 id="start-heading">Start here</h2>
+      <p class="chooser-intro">
+        Five tools, five different jobs. Choose by what you
+        want to do first.
+      </p>
+
+      <ul class="chooser-grid">
+        <li>
+          <a class="chooser-item" href="#ufo-sampler-v2">
+            <span class="chooser-goal">Sample, sequence, mix, export</span>
+            <span class="chooser-tool">ufo sampler v2</span>
+            <span class="chooser-detail">Studio, sampler, mixer, export. 43 genres, 300 drum patterns, stems and MIDI.</span>
+            <span class="chooser-status">In development</span>
+          </a>
+        </li>
+        <li>
+          <a class="chooser-item" href="#fm1-emulator">
+            <span class="chooser-goal">Design FM sounds</span>
+            <span class="chooser-tool">FM-1 Emulator</span>
+            <span class="chooser-detail">ufo.wave firmware in the browser, 47 parameters, 18 presets.</span>
+            <span class="chooser-status">In development</span>
+          </a>
+        </li>
+        <li>
+          <a class="chooser-item" href="#visual-stems">
+            <span class="chooser-goal">Generate drums, export stems</span>
+            <span class="chooser-tool">visual stems.</span>
+            <span class="chooser-detail">250 presets, 14 kits, arrangement, 24-bit WAV stem export.</span>
+            <span class="chooser-status">In development</span>
+          </a>
+        </li>
+        <li>
+          <a class="chooser-item" href="#sub-sculpt-2">
+            <span class="chooser-goal">Sculpt a sub bass</span>
+            <span class="chooser-tool">sub sculpt 2.</span>
+            <span class="chooser-detail">250 genre presets, harmonic sculpting, effects, loop recording, WAV export.</span>
+            <span class="chooser-status">In development</span>
+          </a>
+        </li>
+        <li>
+          <a class="chooser-item" href="#creativeact-studio">
+            <span class="chooser-goal">Produce in one workspace</span>
+            <span class="chooser-tool">creativeact studio.</span>
+            <span class="chooser-detail">Sampler, drums, channel mixer, live input, and recorder in one file.</span>
+            <span class="chooser-status">In development</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="workflow-note">
+        <strong>Separate tools:</strong> sample or synthesize,
+        then arrange and export.
+        <strong>One workspace:</strong> skip the handoffs and
+        produce start to finish in creativeact studio.
+      </p>
+
     </section>
 
     <section class="section container" id="tools"
@@ -692,19 +967,85 @@
 
       <div class="section-heading">
         <h2 id="tools-heading">Tool Collection</h2>
-        <span class="section-label">04 Tools</span>
+        <span class="section-label">05 Tools</span>
       </div>
+
+      <ul class="status-legend" aria-label="What each status means">
+        <li><strong>In development:</strong> playable preview, features may change.</li>
+      </ul>
 
       <div class="tool-grid">
 
-        <!-- UFO SAMPLER -->
+        <!-- UFO SAMPLER V2 -->
 
-        <article class="tool-card" data-theme="cyan">
+        <article class="tool-card" data-theme="cyan" id="ufo-sampler-v2">
+
+          <div class="preview">
+            <span class="preview-title">ufo sampler v2</span>
+            <span class="status">In development</span>
+          </div>
+
+          <div class="card-content">
+
+            <h3>ufo sampler v2</h3>
+
+            <p class="description">
+              Sample, sequence drums, mix, record, and
+              export in one standalone browser file.
+            </p>
+
+            <div class="specs">
+              <strong>43 genres</strong> and
+              <strong>300 drum patterns</strong> across
+              Studio, Sampler, Mixer, and Export tabs.
+            </div>
+
+            <ul class="tags" aria-label="Sampler features">
+              <li>HTML5</li>
+              <li>Web Audio</li>
+              <li>Sampler</li>
+              <li>Drums</li>
+              <li>Mixer</li>
+              <li>No install</li>
+            </ul>
+
+            <ul class="facts" aria-label="Verified facts">
+              <li>Export: stems, MIDI, session ZIP</li>
+              <li>Playable here, 1280 x 820</li>
+              <li>Runs in browser, no install</li>
+            </ul>
+
+            <div class="actions">
+
+              <a
+                class="button button-primary"
+                href="#play/ufo-sampler-v2"
+              >
+                Play here
+              </a>
+
+              <a
+                class="button button-secondary"
+                href="tools/ufo-sampler-v2/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open standalone
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
+        <!-- FM-1 EMULATOR -->
+
+        <article class="tool-card" data-theme="magenta" id="fm1-emulator">
 
           <div class="preview">
             <img
-              src="./assets/ufo%20sampler.png"
-              alt="ufo sampler interface"
+              src="./assets/ufowave_synth.png"
+              alt="Screenshot of the FM-1 Emulator running ufo.wave firmware in the browser"
               width="640"
               height="360"
               loading="lazy"
@@ -715,86 +1056,15 @@
 
           <div class="card-content">
 
-            <h3>ufo sampler.</h3>
-
-            <p class="description">
-              Cyberpunk-styled audio sampler that runs
-              directly in your browser.
-            </p>
-
-            <div class="specs">
-              <strong>16 or 32 slices</strong> per loop,
-              <strong>64-point automation</strong> lanes,
-              and session ZIP export with every take.
-            </div>
-
-            <ul class="tags" aria-label="Sampler features">
-              <li>HTML5</li>
-              <li>Web Audio</li>
-              <li>Sampler</li>
-              <li>Automation</li>
-              <li>WAV export</li>
-              <li>No install</li>
-            </ul>
-
-            <iframe
-              class="itch-embed"
-              title="ufo sampler itch.io widget"
-              src="https://itch.io/embed/5695539?bg_color=0cd8e8&amp;link_color=db5bfa"
-              loading="lazy"
-            ></iframe>
-
-            <div class="actions">
-
-              <a
-                class="button button-primary"
-                href="https://jewelzufo.itch.io/ufo-sampler"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Launch tool
-              </a>
-
-              <a
-                class="button button-secondary"
-                href="manuals/ufo-sampler.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Manual
-              </a>
-
-            </div>
-
-          </div>
-        </article>
-
-        <!-- FM-1 EMULATOR -->
-
-        <article class="tool-card" data-theme="magenta">
-
-          <div class="preview">
-            <img
-              src="./assets/ufowave_synth.png"
-              alt="FM-1 Emulator running ufo.wave firmware"
-              width="640"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            >
-            <span class="status">Preview v0.3.0</span>
-          </div>
-
-          <div class="card-content">
-
             <h3>
               FM-1 Emulator
               <span class="version">ufo.wave v0.3.0</span>
             </h3>
 
             <p class="description">
-              Browser-based FM-1 emulator loaded with
-              CreativeAct Technologies ufo.wave firmware.
+              Design FM sounds. A browser FM-1 emulator
+              loaded with CreativeAct Technologies
+              ufo.wave firmware.
             </p>
 
             <div class="specs">
@@ -812,10 +1082,23 @@
               <li>Emulator</li>
             </ul>
 
+            <ul class="facts" aria-label="Verified facts">
+              <li>Version: ufo.wave v0.3.0</li>
+              <li>Manual: 6 pages</li>
+              <li>Emulator-proven, hardware verification pending</li>
+            </ul>
+
+            <div class="demo">
+              <span class="demo-label">Hear it: ufo.wave presets in the emulator</span>
+              <audio controls preload="none" src="assets/audio/fm1-emulator-demo.mp3"
+                aria-label="FM-1 Emulator audio demo, ufo.wave presets played in the emulator"></audio>
+              <p class="demo-pending" hidden>Demo render pending.</p>
+            </div>
+
             <iframe
               class="itch-embed"
               title="FM-1 Emulator ufo.wave itch.io widget"
-              src="https://itch.io/embed/5695087?border_width=2&amp;bg_color=c758f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4"
+              hidden data-itch-src="https://itch.io/embed/5695087?border_width=2&amp;bg_color=c758f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4"
               loading="lazy"
             ></iframe>
 
@@ -827,7 +1110,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Launch tool
+                Preview on itch.io
               </a>
 
               <a
@@ -836,7 +1119,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Manual
+                Read manual
               </a>
 
             </div>
@@ -846,18 +1129,18 @@
 
         <!-- VISUAL STEMS -->
 
-        <article class="tool-card" data-theme="purple">
+        <article class="tool-card" data-theme="purple" id="visual-stems">
 
           <div class="preview">
             <img
               src="./assets/visual_stems_3.png"
-              alt="visual stems production interface"
+              alt="Screenshot of the visual stems. drum arrangement interface"
               width="640"
               height="360"
               loading="lazy"
               decoding="async"
             >
-            <span class="status">Live on itch.io</span>
+            <span class="status">In development</span>
           </div>
 
           <div class="card-content">
@@ -865,8 +1148,9 @@
             <h3>visual stems.</h3>
 
             <p class="description">
-              Browser-based visual stem production
-              and arrangement tool.
+              Generate, arrange, and export drum stems.
+              A visual stem production tool tuned to
+              your track key.
             </p>
 
             <div class="specs">
@@ -885,10 +1169,23 @@
               <li>No install</li>
             </ul>
 
+            <ul class="facts" aria-label="Verified facts">
+              <li>Export: 24-bit WAV stems</li>
+              <li>Manual: 5 pages</li>
+              <li>Runs in browser, no install</li>
+            </ul>
+
+            <div class="demo">
+              <span class="demo-label">Hear it: generated drum stems, full mix</span>
+              <audio controls preload="none" src="assets/audio/visual-stems-demo.mp3"
+                aria-label="visual stems. audio demo, generated drum stems full mix"></audio>
+              <p class="demo-pending" hidden>Demo render pending.</p>
+            </div>
+
             <iframe
               class="itch-embed"
               title="visual stems itch.io widget"
-              src="https://itch.io/embed/5701377?border_width=2&amp;bg_color=c9a8f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4"
+              hidden data-itch-src="https://itch.io/embed/5701377?border_width=2&amp;bg_color=c9a8f8&amp;link_color=2ce8f4&amp;border_color=2ce8f4"
               loading="lazy"
             ></iframe>
 
@@ -909,7 +1206,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Manual
+                Read manual
               </a>
 
             </div>
@@ -920,18 +1217,18 @@
 
         <!-- CREATIVEACT STUDIO -->
 
-        <article class="tool-card" data-theme="cyan">
+        <article class="tool-card" data-theme="cyan" id="creativeact-studio">
 
           <div class="preview">
             <img
               src="./assets/creativeact-studio.png"
-              alt="creativeact studio interface"
+              alt="Screenshot of the creativeact studio. browser workspace"
               width="640"
               height="360"
               loading="lazy"
               decoding="async"
             >
-            <span class="status">Live on itch.io</span>
+            <span class="status">In development</span>
           </div>
 
           <div class="card-content">
@@ -939,9 +1236,10 @@
             <h3>creativeact studio.</h3>
 
             <p class="description">
-              Browser studio for producers: sampler, atmosphere,
-              textures, drum generator, channel mixer, live input
-              and recorder in one standalone file.
+              Produce start to finish in one standalone
+              browser workspace: sampler, atmosphere, textures,
+              drum generator, channel mixer, live input,
+              and recorder.
             </p>
 
             <div class="specs">
@@ -960,11 +1258,24 @@
               <li>No install</li>
             </ul>
 
+            <ul class="facts" aria-label="Verified facts">
+              <li>Export: session ZIP with every take</li>
+              <li>Manual: 6 pages</li>
+              <li>Runs in browser, no install</li>
+            </ul>
+
+            <div class="demo">
+              <span class="demo-label">Hear it: full production in one workspace</span>
+              <audio controls preload="none" src="assets/audio/creativeact-studio-demo.mp3"
+                aria-label="creativeact studio. audio demo, full production in one workspace"></audio>
+              <p class="demo-pending" hidden>Demo render pending.</p>
+            </div>
+
             <iframe
               class="itch-embed"
               title="creativeact studio itch.io widget"
               frameborder="0"
-              src="https://itch.io/embed/5715807?bg_color=2ce8f4&amp;link_color=dc35eb"
+              hidden data-itch-src="https://itch.io/embed/5715807?bg_color=2ce8f4&amp;link_color=dc35eb"
               width="552"
               height="167"
               loading="lazy"
@@ -987,7 +1298,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Manual
+                Read manual
               </a>
 
             </div>
@@ -995,6 +1306,117 @@
           </div>
         </article>
 
+        <!-- SUB SCULPT 2 -->
+
+        <article class="tool-card" data-theme="magenta" id="sub-sculpt-2">
+
+          <div class="preview">
+            <img
+              src="./assets/sub-sculpt-2.png"
+              alt="Staged preview of the sub sculpt 2. browser interface"
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="status">In development</span>
+          </div>
+
+          <div class="card-content">
+
+            <h3>sub sculpt 2.</h3>
+
+            <p class="description">
+              Sculpt sub bass by eye and ear. Drag the
+              harmonic bars, watch the waveform color shift
+              with every adjustment, record whole loops.
+            </p>
+
+            <div class="specs">
+              <strong>250 presets</strong> across
+              <strong>25 EDM genres</strong> with genre
+              tempos, six-stage effects chain, take bin.
+            </div>
+
+            <ul class="tags" aria-label="Sub sculpt features">
+              <li>HTML5</li>
+              <li>Web Audio</li>
+              <li>Sub bass</li>
+              <li>Sound design</li>
+              <li>Recording</li>
+              <li>WAV export</li>
+            </ul>
+
+            <ul class="facts" aria-label="Verified facts">
+              <li>Export: WAV, MIDI, session ZIP</li>
+              <li>Playable embed below, 1280 x 820</li>
+              <li>Runs in browser, no install</li>
+            </ul>
+
+            <div class="actions">
+
+              <a
+                class="button button-primary"
+                href="https://creativeact.itch.io/sub-sculpt-2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Play on itch.io
+              </a>
+
+              <a
+                class="button button-secondary"
+                href="#play/sub-sculpt-2"
+              >
+                Play here
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+      <div id="player" style="margin-top:28px">
+        <div class="section-heading">
+          <h3 id="player-title">Play here</h3>
+          <span class="section-label">Playable builds</span>
+        </div>
+        <ul class="player-nav" aria-label="Choose a tool to play">
+          <li><button type="button" data-play="sub-sculpt-2" aria-pressed="false">sub sculpt 2.</button></li>
+          <li><button type="button" data-play="ufo-sampler-v2" aria-pressed="false">ufo sampler v2</button></li>
+          <li><button type="button" data-play="creativeact-studio" aria-pressed="false">creativeact studio.</button></li>
+          <li><button type="button" data-play="visual-stems" aria-pressed="false">visual stems.</button></li>
+          <li><button type="button" data-play="fm1-emulator" aria-pressed="false">FM-1 Emulator, ufo.wave v0.3.0</button></li>
+          <li><button type="button" data-play="" aria-pressed="false">Stop</button></li>
+        </ul>
+        <div class="player-page" id="play-sub-sculpt-2" data-title="sub sculpt 2." hidden>
+          <div class="playable-embed" style="max-width:1280px;aspect-ratio:1280 / 820">
+            <template><iframe frameborder="0" src="https://itch.io/embed-upload/21830039?color=000000" allowfullscreen="" width="1280" height="820"><a href="https://creativeact.itch.io/sub-sculpt-2">Play sub sculpt 2. on itch.io</a></iframe></template>
+          </div>
+        </div>
+        <div class="player-page" id="play-ufo-sampler-v2" data-title="ufo sampler v2" hidden>
+          <div class="playable-embed" style="max-width:1280px;aspect-ratio:1280 / 820">
+            <template><iframe frameborder="0" src="tools/ufo-sampler-v2/index.html?v=771a7b8d" allowfullscreen="" width="1280" height="820" title="ufo sampler v2"><a href="tools/ufo-sampler-v2/index.html">Open ufo sampler v2</a></iframe></template>
+          </div>
+        </div>
+        <div class="player-page" id="play-creativeact-studio" data-title="creativeact studio." hidden>
+          <div class="playable-embed" style="max-width:1280px;aspect-ratio:1280 / 820">
+            <template><iframe frameborder="0" src="https://itch.io/embed-upload/21786996?color=1a1717" allowfullscreen="" width="1280" height="820"><a href="https://creativeact.itch.io/creativeact-studio">Play creativeact studio. on itch.io</a></iframe></template>
+          </div>
+        </div>
+        <div class="player-page" id="play-visual-stems" data-title="visual stems." hidden>
+          <div class="playable-embed" style="max-width:1280px;aspect-ratio:1280 / 820">
+            <template><iframe frameborder="0" src="https://itch.io/embed-upload/21738770?color=100d0d" allowfullscreen="" width="1280" height="820"><a href="https://creativeact.itch.io/visual-stems">Play visual stems. on itch.io</a></iframe></template>
+          </div>
+        </div>
+        <div class="player-page" id="play-fm1-emulator" data-title="FM-1 Emulator, ufo.wave v0.3.0" hidden>
+          <div class="playable-embed" style="max-width:1110px;aspect-ratio:1110 / 920">
+            <template><iframe frameborder="0" src="https://itch.io/embed-upload/21714437?color=131010" allowfullscreen="" width="1110" height="920"><a href="https://creativeact.itch.io/fm1-emu-ufowave">Play FM-1  Emulator | ufo.wave v0.3.0 on itch.io</a></iframe></template>
+          </div>
+        </div>
+        <p class="player-note" id="player-note">Pick a tool above. It loads here, playable on this page. Only one runs at a time, switching stops the previous tool. Links like #play/sub-sculpt-2 open a tool directly.</p>
       </div>
     </section>
 
@@ -1019,26 +1441,6 @@
         </p>
 
         <ul class="manual-grid">
-
-          <li>
-            <a
-              class="manual-link"
-              href="manuals/ufo-sampler.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <h3>ufo sampler.</h3>
-
-              <p>
-                Chop renders, shape sounds, draw automation,
-                record takes, and export session ZIP files.
-              </p>
-
-              <span class="manual-meta">
-                Open PDF · 4 pages →
-              </span>
-            </a>
-          </li>
 
           <li>
             <a
@@ -1101,6 +1503,66 @@
             </a>
           </li>
 
+          <li>
+            <a
+              class="manual-link"
+              href="manuals/punchchain.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>punchchain.</h3>
+
+              <p>
+                Kick and bass upload, Auto punch sidechain,
+                metering, and WAV stem export.
+              </p>
+
+              <span class="manual-meta">
+                Open PDF · 5 pages →
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="manual-link"
+              href="manuals/dembow-drums.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>dembow drums.</h3>
+
+              <p>
+                Reggaeton presets, tresillo anchors,
+                dBFS mixer channels, recording, and stems.
+              </p>
+
+              <span class="manual-meta">
+                Open PDF · 5 pages →
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="manual-link"
+              href="manuals/sub-sculpt.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>sub sculpt.</h3>
+
+              <p>
+                Visual sub sculpting, waveform color,
+                effects, analyzer, VU, and phase metering.
+              </p>
+
+              <span class="manual-meta">
+                Open PDF · 6 pages →
+              </span>
+            </a>
+          </li>
+
         </ul>
       </div>
     </section>
@@ -1122,6 +1584,54 @@
     </div>
 
   </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const demos = document.querySelectorAll(".demo audio");
+
+      demos.forEach((audio) => {
+        const pending = audio.parentElement
+          .querySelector(".demo-pending");
+
+        const markPending = () => {
+          audio.hidden = true;
+          if (pending) pending.hidden = false;
+        };
+
+        audio.addEventListener("play", () => {
+          demos.forEach((other) => {
+            if (other !== audio) other.pause();
+          });
+        });
+
+        audio.addEventListener("error", markPending, true);
+
+        // Lazy existence check only when the card nears the
+        // viewport, and only over http(s). Until the render
+        // file is uploaded, show an honest pending note
+        // instead of a broken player. Audio itself is never
+        // fetched here, preload stays "none".
+        if (!location.protocol.startsWith("http")) return;
+        if (!("IntersectionObserver" in window)) return;
+
+        const watcher = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            watcher.disconnect();
+            fetch(audio.getAttribute("src"), { method: "HEAD" })
+              .then((response) => {
+                if (!response.ok) markPending();
+              })
+              .catch(markPending);
+          });
+        }, { rootMargin: "200px" });
+
+        watcher.observe(audio);
+      });
+    })();
+  </script>
 
   <script>
     (() => {
@@ -1153,5 +1663,53 @@
     })();
   </script>
 
+  <script>
+    (function () {
+      var pages = {};
+      document.querySelectorAll('.player-page').forEach(function (page) {
+        pages[page.id.replace('play-', '')] = page;
+      });
+      var title = document.getElementById('player-title');
+      var note = document.getElementById('player-note');
+      var buttons = document.querySelectorAll('[data-play]');
+      function activate(slug, push) {
+        Object.keys(pages).forEach(function (key) {
+          var page = pages[key];
+          var frame = page.querySelector('iframe');
+          if (key === slug) {
+            page.hidden = false;
+            if (!frame) {
+              var tpl = page.querySelector('template');
+              page.querySelector('.playable-embed').appendChild(tpl.content.cloneNode(true));
+            }
+          } else {
+            page.hidden = true;
+            if (frame) frame.remove();
+          }
+        });
+        buttons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.play === slug));
+        });
+        title.textContent = slug && pages[slug]
+          ? 'Play ' + pages[slug].dataset.title + ' here' : 'Play here';
+        note.hidden = Boolean(slug);
+        if (push) {
+          history.replaceState(null, '', slug ? '#play/' + slug : '#player');
+        }
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () { activate(btn.dataset.play, true); });
+      });
+      function fromHash() {
+        var m = location.hash.match(/^#play\/([a-z0-9-]+)$/);
+        if (m && pages[m[1]]) {
+          activate(m[1], false);
+          document.getElementById('player').scrollIntoView();
+        }
+      }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
 </body>
 </html>

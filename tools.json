@@ -50,7 +50,7 @@
       },
       "build": {
         "sha256": "46ada7a49855815fa8f9a17f9610641c1f39db6034e14ada6a02af22fb1fb124",
-        "bytes": null,
+        "bytes": 140158,
         "pinned": false,
         "version": null
       },
@@ -76,8 +76,8 @@
         "itchEmbedUpload": "https://itch.io/embed-upload/21714437?color=131010"
       },
       "build": {
-        "sha256": null,
-        "bytes": null,
+        "sha256": "bac9f75695a661ed61af476bebad81509e2a8e893b86ced870562826c8eaf02f",
+        "bytes": 6045968,
         "pinned": false,
         "version": "0.3.0"
       },
@@ -103,8 +103,8 @@
         "itchEmbedUpload": "https://itch.io/embed-upload/21738770?color=100d0d"
       },
       "build": {
-        "sha256": "02efc56d",
-        "bytes": null,
+        "sha256": "02efc56da2cec47560d9b590f594180ccb8d71dc3354e6ff071d75f40fd00ae9",
+        "bytes": 380489,
         "pinned": false,
         "version": null
       },
@@ -130,12 +130,39 @@
         "itchEmbedUpload": "https://itch.io/embed-upload/21786996?color=1a1717"
       },
       "build": {
-        "sha256": "dd9944ee",
-        "bytes": null,
+        "sha256": "daac030fa1127a7b23af55004c70efa70b6b9af2e9213aacfe9f5fc46961aede",
+        "bytes": 392142,
         "pinned": true,
         "version": null
       },
       "playRoute": "#play/creativeact-studio"
+    },
+    {
+      "slug": "ufo-sampler-v2",
+      "title": "ufo sampler v2",
+      "goal": "Sample, sequence, mix, export",
+      "description": "Studio, sampler, mixer and export in one file: 43 genres, 300 drum patterns, stems, MIDI, session ZIP.",
+      "status": "In development",
+      "playable": true,
+      "path": "tools/ufo-sampler-v2/index.html",
+      "card": null,
+      "manual": null,
+      "itch": null,
+      "embed": {
+        "width": 1280,
+        "height": 820,
+        "fullscreen": true,
+        "scrollbars": false,
+        "mobileFriendly": false,
+        "itchEmbedUpload": null
+      },
+      "build": {
+        "sha256": "771a7b8df167c39a4a14f00a7befc243c3d7ae5a9c50fc280d0f56ed4b21d0d0",
+        "bytes": 332170,
+        "pinned": false,
+        "version": null
+      },
+      "playRoute": "#play/ufo-sampler-v2"
     }
   ]
 }

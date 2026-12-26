@@ -1,0 +1,37 @@
+{
+  "slug": "visual-stems",
+  "title": "visual stems.",
+  "brand": "CreativeAct Technologies",
+  "description": "250 presets, 14 kits, arrangement, 24-bit WAV stem export.",
+  "status": "Live on itch.io",
+  "itch": "https://creativeact.itch.io/visual-stems",
+  "embed": {
+    "width": 1280,
+    "height": 820,
+    "fullscreen": true,
+    "scrollbars": false,
+    "mobileFriendly": false,
+    "allow": "fullscreen; autoplay"
+  },
+  "build": {
+    "file": "index.html",
+    "sha256": "02efc56da2cec47560d9b590f594180ccb8d71dc3354e6ff071d75f40fd00ae9",
+    "bytes": 380489,
+    "pinned": false,
+    "version": null,
+    "sameFileAsItchUpload": true
+  },
+  "features": [
+    "250 presets, 14 kits, 8 voices",
+    "Arrangement stages for DAW layering",
+    "24-bit WAV stem export"
+  ],
+  "kpi": {
+    "launchDate": null,
+    "track": [
+      "views",
+      "plays started",
+      "downloads"
+    ]
+  }
+}
